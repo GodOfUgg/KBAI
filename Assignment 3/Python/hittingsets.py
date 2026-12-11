@@ -9,23 +9,38 @@ def run_hitting_set_algorithm(conflict_sets):
     
     hitting_sets = set()
 
-    stack = ...
-    while not stack:
+    stack = [Node()] # the stack we use to loop over all nodes
+    while stack:
         node = stack.pop()
         path = path_of(node)
-        unhit = ...
+        unhit = [conflict_set for conflict_set in conflict_sets if path.isdisjoint(conflict_set)] # We check if our current path covers every conflict set and add the conflict sets we have not hit yet in our path
         if not unhit:
-            label = True
-            hitting_sets.add(path)
-        else:
-            S = ...
-            node.label = ...
-            for child in node.children():
-                Node(..., node, node.label, ...)
+            node.label = True # If all conflict sets have been hit we add the path to hitting_sets and set its label to true
+            hitting_sets.add(frozenset(path))
+        else: # If there are unhit conflict sets left we can choose the next conflict set to hit based on different heuristics
+            S = unhit[0] # Simple heuristic; simply hit the first conflict set
+            node.label = S # The new label is the conflict set we chose
+            for gate in S:
+                child_node = Node(gate, node) # For each gate in the conflict set we create a node for it 
+                node.children.append(child_node) # We add them as children for the current node and loop over these new nodes by adding them to the stack 
+                stack.append(child_node)
 
     minimal_hitting_sets = set()
 
-    return None, None
+    for current_set in hitting_sets: # To get the minimal hitting sets we simply check for each hitting set if there exist no smaller subsets in hitting_sets 
+        found_smaller = False
+
+        for other_set in hitting_sets:
+            if other_set.issubset(current_set) and other_set < current_set:
+                found_smaller = True
+
+        if found_smaller is False:
+            minimal_hitting_sets.add(current_set) # If there exist no smaller subsets in hitting_sets of our current hitting set we add the set to minimal_hitting_sets
+
+    hitting_sets = [list(hitting_set) for hitting_set in hitting_sets] # We want lists of lists so we convert the frozensets of sets into lists of lists
+    minimal_hitting_sets = [list(hitting_set) for hitting_set in minimal_hitting_sets]
+
+    return list(hitting_sets), (minimal_hitting_sets)
 
 
 class Node: # Node class
