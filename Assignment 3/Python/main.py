@@ -6,7 +6,8 @@ from os.path import join
 
 if __name__ == '__main__':
 
-    document = "circuit3.txt"
+    document = "circuit1.txt"
+    heuristic = "first" # heuristics are: "first", "min", "max", "random"
 
     game = False
 
@@ -16,9 +17,13 @@ if __name__ == '__main__':
         plot_circuit(document)
         chosen_conflict_sets = choose_components()
         print("Your chosen conflict sets:", chosen_conflict_sets)
-        chosen_hitting_sets, chosen_minimal_hitting_sets = run_hitting_set_algorithm(chosen_conflict_sets)
+        chosen_hitting_sets, chosen_minimal_hitting_sets, number_of_nodes, runtime_seconds = run_hitting_set_algorithm(chosen_conflict_sets, heuristic)
+        print("Chosen circuit:", document, "\n")
+        print("Heuristic used:", heuristic, "\n")
         print("Your hitting sets:", chosen_hitting_sets)
         print("Your minimal hitting sets:", chosen_minimal_hitting_sets, "\n")
+        print("Your number of nodes created:", number_of_nodes)
+        print("Time processing:", runtime_seconds, "\n")
 
     # Collect conflict sets:
     csr = ConflictSetRetriever(join("circuits", document))
@@ -29,9 +34,13 @@ if __name__ == '__main__':
     if len(conflict_sets) == 0:
         print("This circuit works correctly, there are no faulty components!")
     else:
-        hitting_sets, minimal_hitting_sets = run_hitting_set_algorithm(conflict_sets)
+        hitting_sets, minimal_hitting_sets, number_of_nodes, runtime_seconds = run_hitting_set_algorithm(conflict_sets, heuristic)
+        print("Chosen circuit:", document, "\n")
+        print("Heuristic used:", heuristic, "\n")
         print("Hitting sets:", hitting_sets)
         print("Minimal hitting sets:", minimal_hitting_sets, "\n")
+        print("Your number of nodes created:", number_of_nodes)
+        print("Time processing:", runtime_seconds, "\n")
 
     # Give score on similarity between the two sets:
     if game:
