@@ -6,8 +6,8 @@ from os.path import join
 
 if __name__ == '__main__':
 
-    document = "circuit1.txt"
-    heuristic = "first" # heuristics are: "first", "min", "max", "random"
+    document = "circuit9.txt"
+    heuristic = "max" # heuristics are: "first", "min", "max"
 
     game = False
 
@@ -23,7 +23,7 @@ if __name__ == '__main__':
         print("Your hitting sets:", chosen_hitting_sets)
         print("Your minimal hitting sets:", chosen_minimal_hitting_sets, "\n")
         print("Your number of nodes created:", number_of_nodes)
-        print("Time processing:", runtime_seconds, "\n")
+        print(f"Time processing in microseconds: {runtime_seconds:.2f}")
 
     # Collect conflict sets:
     csr = ConflictSetRetriever(join("circuits", document))
@@ -40,7 +40,7 @@ if __name__ == '__main__':
         print("Hitting sets:", hitting_sets)
         print("Minimal hitting sets:", minimal_hitting_sets, "\n")
         print("Your number of nodes created:", number_of_nodes)
-        print("Time processing:", runtime_seconds, "\n")
+        print(f"Time processing in microseconds: {runtime_seconds:.2f}")
 
     # Give score on similarity between the two sets:
     if game:

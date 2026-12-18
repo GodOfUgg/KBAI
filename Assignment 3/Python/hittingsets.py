@@ -1,4 +1,3 @@
-import random # for heuristic 4
 from time import perf_counter # for measurement of heuristics
 
 def run_hitting_set_algorithm(conflict_sets, heuristic="first"):
@@ -6,7 +5,7 @@ def run_hitting_set_algorithm(conflict_sets, heuristic="first"):
     Algorithm that handles the entire process from conflict sets to hitting sets
 
     :param conflict_sets: list of conflict sets as list
-    :param heuristic: heuristic for function which are "first", "min", "max", "random"
+    :param heuristic: heuristic for function which are "first", "min", "max"
     :return: the hitting sets and minimal hitting sets as list of lists as well as number of nodes created and runtime
     """
     start = perf_counter() # Runtime for the whole function
@@ -28,8 +27,6 @@ def run_hitting_set_algorithm(conflict_sets, heuristic="first"):
                 chosen_conflict_set = min(unhit, key=len) # Heuristic that chooses the smallest conflict set
             elif heuristic == "max":
                 chosen_conflict_set = max(unhit, key=len) # Heuristic that chooses the largest conflict set
-            elif heuristic == "random":
-                chosen_conflict_set = random.choice(unhit) # heuristic that chooses a random conflict set
             else:
                 raise ValueError(f"Unknown heuristic: {heuristic}")
             node.label = chosen_conflict_set # The new label is the conflict set we chose
@@ -55,7 +52,7 @@ def run_hitting_set_algorithm(conflict_sets, heuristic="first"):
     minimal_hitting_sets = [list(hitting_set) for hitting_set in minimal_hitting_sets]
 
     end = perf_counter()
-    runtime_seconds = end-start
+    runtime_seconds = (end-start)*1000000 # convert to milliseconds
     return hitting_sets, minimal_hitting_sets, number_of_nodes, runtime_seconds
 
 
